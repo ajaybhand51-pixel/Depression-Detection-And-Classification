@@ -1,0 +1,127 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Depression Classification Model</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        background: url('/static/bg.jpeg') no-repeat center center fixed;
+        background-size: cover;
+      }
+      
+      h1 {
+        text-align: center;
+        color: #333;
+      }
+
+      .header {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        position: absolute;
+        top: 0;
+        left: 0;
+        padding: 10px 20px;
+        gap:320px;
+      }
+
+      .heading {
+        font-size:50px;
+        color: #fff;
+      }
+
+      .logo {
+        height: 100px;
+        
+      }
+
+      .form-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        background-color: rgba(255, 255, 255, 0.9);
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+      }
+  
+      textarea {
+        width: 100%;
+        max-width: 500px;
+        padding: 10px;
+        margin-bottom: 10px;
+        box-sizing: border-box;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+      }
+      
+      input[type="submit"] {
+        padding: 10px 20px;
+        background-color: #4CAF50;
+        color: white;
+        border: none;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+        border-radius: 5px;
+      }
+      
+      input[type="submit"]:hover {
+        background-color: #45a049;
+      }
+      
+      #result {
+        margin-top: 20px;
+        text-align: center;
+        background-color: rgba(255, 255, 255, 0.9);
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+      }
+      
+      #input-text {
+        font-weight: bold;
+      }
+      
+      #classification-result {
+        font-weight: bold;
+        color: #4CAF50;
+      }
+  
+      footer {
+        margin-top: 40px;
+        text-align: center;
+        color: black;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <img src="/static/logo.jpeg" alt="Logo" class="logo">
+      <h1 class="heading">Depression Classification Model</h1>
+    </div>
+    <form method="POST" action="/predict">
+      <div class="form-container">
+        <textarea name="text" rows="4" cols="50" placeholder="Enter text for classification..."></textarea>
+        <br><br>
+        <input type="submit" value="Classify">
+      </div>
+    </form>
+    <br><br>
+    <div id="result">
+      {% if text and result %}
+        <p><strong>Input Text:</strong> <span id="input-text">{{ text }}</span></p>
+        <p><strong>Classification Result :</strong> <span id="classification-result">{{ result }}</span></p>
+      {% endif %}
+    </div>
+    <footer>
+      <p>Copyright © 2024 Chetana Patil. All Rights Reserved.</p>
+    </footer>
+  </body>
+</html>
